@@ -38,6 +38,9 @@ dependencies:
   flutter_riverpod: ^2.6.1
   get_it: ^9.2.0
   injectable: ^2.7.1
+  wakelock_plus: ^1.4.0
+  flutter_svg: ^2.2.3
+  cached_network_image: ^3.4.1
 
 dev_dependencies:
   flutter_test:
@@ -51,6 +54,7 @@ dev_dependencies:
   flutter_lints: ^5.0.0
   injectable_generator: ^2.8.1
   build_runner: ^2.7.1
+  flutter_gen_runner: ^5.12.0
 
 # For information on the generic Dart part of this file, see the
 # following page: https://dart.dev/tools/pub/pubspec
@@ -67,6 +71,9 @@ flutter:
   # assets:
   #   - images/a_dot_burr.jpeg
   #   - images/a_dot_ham.jpeg
+  assets:
+    - assets/img/
+    - assets/svg/
 
   # An image asset can refer to one or more resolution-specific "variants", see
   # https://flutter.dev/to/resolution-aware-images
@@ -93,3 +100,8 @@ flutter:
   #
   # For details regarding fonts from package dependencies,
   # see https://flutter.dev/to/font-from-package
+flutter_gen:
+  output: lib/ui/utils/theme/ #b
+  integrations:
+    image: true
+    flutter_svg: true

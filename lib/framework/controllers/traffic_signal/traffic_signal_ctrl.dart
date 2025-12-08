@@ -30,6 +30,7 @@ class TrafficSignalCtrl extends ChangeNotifier {
         crtActiveSignalIndex += 1;
       }
       trafficSignalList[crtActiveSignalIndex].status = SignalStatus.green;
+      trafficSignalList[crtActiveSignalIndex].countDown = 30;
     }
     for (TrafficSignalModel data in trafficSignalList) {
       data.countDown -= 1;
@@ -53,6 +54,7 @@ class TrafficSignalCtrl extends ChangeNotifier {
     trafficSignalList = _fetchRoad(len: len);
     selectedSignalLen = len;
     crtActiveSignalIndex = 0;
+    notifyListeners();
     _timer = fetchTimer;
   }
 

@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:traffic_light/ui/utils/theme/app_text_styles.dart';
 
 import '../../../framework/repository/traffic_signal/model/traffic_signal_model.dart';
+import 'common_cnt_down_widget.dart';
 import 'common_signal_light_widget.dart';
 
 class VerticalSignalTile extends StatelessWidget {
@@ -18,7 +20,7 @@ class VerticalSignalTile extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           spacing: 10.h,
           children: [
-            Text(trafficSignalModel.name),
+            Text(trafficSignalModel.name, style: AppTextStyles.headerMedium),
             Column(
               spacing: 10.h,
               children: List.generate(3, (i) {
@@ -28,7 +30,7 @@ class VerticalSignalTile extends StatelessWidget {
                 );
               }),
             ),
-            Text(trafficSignalModel.countDown.toString()),
+            CommonCntDownWidget(cnt: trafficSignalModel.countDown),
           ],
         ),
       ),

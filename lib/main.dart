@@ -7,11 +7,9 @@ import 'package:traffic_light/ui/routing/screen_routes.dart';
 import 'package:traffic_light/ui/utils/const/app_constant.dart';
 import 'package:traffic_light/ui/utils/theme/app_colors.dart';
 import 'package:traffic_light/ui/utils/widgets/app_snack_bar.dart';
+import 'package:wakelock_plus/wakelock_plus.dart';
 
 import 'framework/dependency_injection/inject.dart';
-
-
-
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -20,8 +18,9 @@ Future<void> main() async {
     DeviceOrientation.portraitUp,
     DeviceOrientation.portraitDown,
   ]);
-
+  WakelockPlus.enable();
   runApp(const ProviderScope(child: MyApp()));
+  WakelockPlus.disable();
 }
 
 class MyApp extends ConsumerWidget {

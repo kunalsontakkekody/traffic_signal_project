@@ -25,13 +25,14 @@ class CommonSignalLightWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
+    return AnimatedContainer(
       height: 30.h,
       width: 30.w,
+      duration: const Duration(milliseconds: 400),
       decoration: BoxDecoration(
         color: statusLight,
         shape: BoxShape.circle,
-        border: Border.all(color: Colors.grey, width: 0.3.w),
+        border: Border.all(color: Colors.grey, width: 1.w),
       ),
     );
   }
